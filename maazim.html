@@ -1,0 +1,1693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maazim Market</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --accent:#ff6a00;
+  --accent2:#ff9a3c;
+  --accent-glow:rgba(255,106,0,0.35);
+  --accent-soft:rgba(255,106,0,0.1);
+  --bg:#080808;
+  --surface:#111;
+  --surface2:#161616;
+  --border:#1e1e1e;
+  --text:#f0f0f0;
+  --muted:#666;
+  --muted2:#444;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  scroll-behavior:smooth;
+  overflow-x:hidden;
+  font-family:'DM Sans',sans-serif;
+  font-size:16px;
+}
+
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:9999;opacity:0.4;
+}
+
+@keyframes fadeInUp{from{opacity:0;transform:translateY(32px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeInLeft{from{opacity:0;transform:translateX(-44px);}to{opacity:1;transform:translateX(0);}}
+@keyframes fadeInRight{from{opacity:0;transform:translateX(44px);}to{opacity:1;transform:translateX(0);}}
+@keyframes pulseRing{0%,100%{box-shadow:0 0 0 0 var(--accent-glow);}50%{box-shadow:0 0 0 14px rgba(255,106,0,0);}}
+@keyframes floatY{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+@keyframes spin{to{transform:rotate(360deg);}}
+@keyframes gradientShift{0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}
+@keyframes shimmerSlide{0%{transform:translateX(-100%);}100%{transform:translateX(100%);}}
+@keyframes dotBlink{0%,100%{opacity:1;}50%{opacity:0.3;}}
+@keyframes scaleIn{from{opacity:0;transform:scale(0.92);}to{opacity:1;transform:scale(1);}}
+
+.animate-fadeUp{animation:fadeInUp 0.7s cubic-bezier(.22,1,.36,1) both;}
+.animate-fadeLeft{animation:fadeInLeft 0.7s cubic-bezier(.22,1,.36,1) both;}
+.animate-fadeRight{animation:fadeInRight 0.7s cubic-bezier(.22,1,.36,1) both;}
+.delay-1{animation-delay:0.08s;}.delay-2{animation-delay:0.16s;}.delay-3{animation-delay:0.24s;}.delay-4{animation-delay:0.32s;}.delay-5{animation-delay:0.4s;}
+
+header{
+  position:sticky;top:0;
+  display:flex;justify-content:space-between;
+  align-items:center;padding:16px 44px;
+  background:rgba(8,8,8,0.92);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(255,106,0,0.12);
+  z-index:1000;
+  transition:padding 0.3s,box-shadow 0.3s;
+}
+header.scrolled{
+  padding:12px 44px;
+  box-shadow:0 4px 40px rgba(0,0,0,0.6);
+}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;cursor:pointer;}
+.logo-img{
+  width:44px;height:44px;border-radius:12px;
+  object-fit:contain;
+  display:block;flex-shrink:0;
+}
+.logo h2{
+  font-family:'Syne',sans-serif;
+  color:#fff;font-size:1.15rem;font-weight:800;letter-spacing:-0.5px;
+}
+.logo h2 span{color:var(--accent);}
+
+nav{
+  display:flex;gap:2px;
+  background:rgba(255,255,255,0.04);
+  padding:5px;border-radius:30px;
+  border:1px solid var(--border);
+}
+nav a{
+  color:#999;text-decoration:none;
+  padding:8px 20px;border-radius:24px;
+  cursor:pointer;font-size:0.875rem;font-weight:500;
+  transition:all 0.25s;letter-spacing:0.2px;
+}
+nav a:hover{background:rgba(255,255,255,0.06);color:#fff;}
+nav a.active{
+  background:var(--accent);color:#fff;font-weight:700;
+  box-shadow:0 2px 16px var(--accent-glow);
+}
+
+.whatsapp-btn{
+  background:var(--accent);color:#fff;
+  padding:10px 22px;border-radius:22px;
+  text-decoration:none;font-weight:700;font-size:0.875rem;
+  animation:pulseRing 2.5s infinite;
+  transition:transform 0.2s,box-shadow 0.2s;
+  display:flex;align-items:center;gap:8px;
+  white-space:nowrap;
+  letter-spacing:0.2px;
+}
+.whatsapp-btn:hover{transform:scale(1.05);box-shadow:0 8px 30px var(--accent-glow);}
+
+.hero{
+  text-align:center;
+  padding:160px 24px 120px;
+  position:relative;
+  overflow:hidden;
+}
+.hero-glow{
+  position:absolute;top:-80px;left:50%;
+  transform:translateX(-50%);
+  width:700px;height:700px;
+  background:radial-gradient(ellipse, rgba(255,106,0,0.08) 0%, transparent 68%);
+  pointer-events:none;
+  animation:gradientShift 8s ease infinite;
+  background-size:200% 200%;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,106,0,0.08);
+  border:1px solid rgba(255,106,0,0.25);
+  padding:7px 18px;border-radius:30px;
+  font-size:0.8rem;color:var(--accent2);
+  margin-bottom:28px;
+  animation:fadeInUp 0.6s ease;
+  font-weight:500;letter-spacing:0.3px;
+}
+.hero-badge .dot{
+  width:7px;height:7px;background:var(--accent);
+  border-radius:50%;animation:dotBlink 1.5s infinite;
+}
+.hero h1{
+  font-family:'Syne',sans-serif;
+  font-size:4.5rem;margin-bottom:22px;line-height:1.05;
+  font-weight:800;letter-spacing:-2px;
+  animation:fadeInUp 0.7s ease 0.1s both;
+}
+.hero h1 em{
+  font-style:normal;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero p{
+  color:#777;font-size:1.1rem;max-width:480px;
+  margin:0 auto 44px;line-height:1.7;
+  animation:fadeInUp 0.7s ease 0.2s both;
+}
+.hero-btns{
+  display:flex;gap:14px;justify-content:center;flex-wrap:wrap;
+  animation:fadeInUp 0.7s ease 0.3s both;
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#fff;padding:14px 30px;border-radius:14px;
+  text-decoration:none;font-weight:700;
+  transition:all 0.25s;
+  display:inline-flex;align-items:center;gap:8px;
+  box-shadow:0 6px 24px var(--accent-glow);
+  position:relative;overflow:hidden;
+  font-size:0.95rem;
+}
+.btn-primary::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.12),transparent);
+  transform:translateX(-100%);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 36px var(--accent-glow);}
+.btn-primary:hover::after{animation:shimmerSlide 0.6s ease;}
+.btn-secondary{
+  background:transparent;color:#ddd;
+  padding:14px 30px;border-radius:14px;
+  text-decoration:none;font-weight:600;
+  border:1px solid #2a2a2a;
+  transition:all 0.25s;cursor:pointer;font-size:0.95rem;
+}
+.btn-secondary:hover{border-color:#444;background:rgba(255,255,255,0.04);color:#fff;}
+
+.stats-bar{
+  display:flex;justify-content:center;
+  margin:0 44px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:20px;overflow:hidden;
+  position:relative;
+}
+.stats-bar::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--accent),transparent);
+}
+.stat-item{
+  flex:1;padding:32px 20px;text-align:center;
+  border-right:1px solid var(--border);
+  position:relative;
+  transition:background 0.3s;
+}
+.stat-item:hover{background:var(--surface2);}
+.stat-item:last-child{border-right:none;}
+.stat-num{
+  font-family:'Syne',sans-serif;
+  font-size:2rem;font-weight:800;color:var(--accent);margin-bottom:5px;
+}
+.stat-label{font-size:0.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;font-weight:500;}
+
+.story{
+  display:flex;justify-content:space-between;
+  align-items:center;gap:80px;
+  padding:130px 60px;
+}
+.story-text{flex:1;max-width:520px;}
+.badge-label{
+  display:inline-block;
+  background:var(--accent-soft);
+  color:var(--accent2);padding:5px 14px;
+  border-radius:30px;font-size:0.75rem;
+  letter-spacing:2px;text-transform:uppercase;
+  font-weight:700;margin-bottom:20px;
+  border:1px solid rgba(255,106,0,0.2);
+}
+.story-text h2{
+  font-family:'Syne',sans-serif;
+  font-size:2.8rem;margin-bottom:22px;
+  line-height:1.15;font-weight:800;letter-spacing:-1px;
+}
+.story-text p{color:#777;line-height:1.9;margin-bottom:16px;font-size:0.97rem;}
+.story-image{flex:1;position:relative;}
+.story-image img{
+  width:100%;height:440px;
+  object-fit:cover;border-radius:24px;
+  display:block;
+}
+.story-image-frame{
+  position:absolute;inset:-3px;
+  border-radius:27px;
+  background:linear-gradient(135deg,rgba(255,106,0,0.4),transparent 50%,transparent);
+  pointer-events:none;z-index:1;
+}
+
+.section-header{
+  display:flex;justify-content:space-between;
+  align-items:center;padding:70px 60px 32px;
+}
+.section-header-left h2{
+  font-family:'Syne',sans-serif;
+  font-size:2rem;font-weight:800;letter-spacing:-0.5px;
+}
+.section-header-left p{color:var(--muted);font-size:0.875rem;margin-top:4px;}
+.see-more-link{
+  display:flex;align-items:center;gap:6px;
+  color:var(--accent);font-size:0.875rem;font-weight:700;
+  cursor:pointer;
+  background:var(--accent-soft);
+  border:1px solid rgba(255,106,0,0.25);
+  padding:9px 20px;border-radius:24px;
+  transition:all 0.25s;text-decoration:none;
+  letter-spacing:0.2px;
+}
+.see-more-link:hover{background:rgba(255,106,0,0.15);transform:translateX(3px);}
+.see-more-link .arr{transition:transform 0.2s;}
+.see-more-link:hover .arr{transform:translateX(4px);}
+
+.products{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:18px;padding:0 60px 90px;
+}
+.card{
+  background:var(--surface);border-radius:18px;
+  overflow:hidden;cursor:pointer;
+  border:1px solid var(--border);
+  transition:all 0.35s cubic-bezier(.22,1,.36,1);
+  position:relative;
+}
+.card-shine{
+  position:absolute;inset:0;border-radius:18px;
+  background:linear-gradient(135deg,rgba(255,106,0,0.08) 0%,transparent 50%);
+  opacity:0;transition:opacity 0.35s;pointer-events:none;z-index:1;
+}
+.card::after{
+  content:'';
+  position:absolute;inset:0;border-radius:18px;
+  border:1px solid transparent;
+  transition:border-color 0.35s;pointer-events:none;z-index:2;
+}
+.card:hover{transform:translateY(-8px);background:var(--surface2);box-shadow:0 20px 60px rgba(0,0,0,0.4);}
+.card:hover::after{border-color:rgba(255,106,0,0.35);}
+.card:hover .card-shine{opacity:1;}
+.card-img-wrap{
+  position:relative;overflow:hidden;background:#fff;
+  height:220px;
+}
+.card img{
+  width:100%;height:100%;
+  object-fit:contain;
+  padding:18px;transition:transform 0.5s cubic-bezier(.22,1,.36,1);
+}
+.card:hover img{transform:scale(1.07);}
+.card-badge{
+  position:absolute;top:10px;right:10px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#fff;font-size:0.7rem;font-weight:700;
+  padding:4px 10px;border-radius:20px;letter-spacing:0.5px;z-index:3;
+}
+.card-content{padding:16px 18px 18px;}
+.card-content h3{
+  font-family:'Syne',sans-serif;
+  font-size:0.95rem;font-weight:700;
+  margin-bottom:6px;color:#eee;letter-spacing:-0.2px;
+}
+.card-content p{font-size:0.78rem;color:var(--muted);margin-bottom:10px;line-height:1.5;}
+.card-footer{display:flex;justify-content:space-between;align-items:center;}
+.price{color:var(--accent);font-weight:800;font-size:1rem;font-family:'Syne',sans-serif;}
+.card-cta{
+  font-size:0.72rem;color:var(--muted);font-weight:600;
+  background:rgba(255,106,0,0.08);border:1px solid rgba(255,106,0,0.15);
+  padding:4px 10px;border-radius:20px;
+  transition:all 0.25s;
+}
+.card:hover .card-cta{background:var(--accent);color:#fff;border-color:var(--accent);}
+
+.section-divider{
+  margin:0 60px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--border),transparent);
+}
+
+.promo-banner{
+  margin:0 60px 0;
+  background:linear-gradient(135deg,#1a0900,#0d0500);
+  border:1px solid rgba(255,106,0,0.2);
+  border-radius:22px;padding:44px 54px;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:30px;overflow:hidden;position:relative;
+}
+.promo-banner::before{
+  content:'';position:absolute;top:-60px;right:-60px;
+  width:300px;height:300px;
+  background:radial-gradient(circle,rgba(255,106,0,0.15),transparent 70%);
+  pointer-events:none;
+}
+.promo-text h3{
+  font-family:'Syne',sans-serif;font-size:1.6rem;
+  font-weight:800;letter-spacing:-0.5px;margin-bottom:8px;
+}
+.promo-text p{color:#888;font-size:0.95rem;}
+.promo-text h3 span{color:var(--accent);}
+
+/* ── PRODUCT DETAIL SPECS ── */
+.product-specs{
+  display:flex;flex-wrap:wrap;gap:10px;
+  margin-bottom:24px;
+}
+.spec-tag{
+  display:flex;align-items:center;gap:6px;
+  background:rgba(255,255,255,0.04);
+  border:1px solid var(--border);
+  padding:7px 14px;border-radius:10px;
+  font-size:0.78rem;color:#bbb;
+  transition:border-color 0.25s;
+}
+.spec-tag:hover{border-color:rgba(255,106,0,0.3);}
+.spec-tag strong{color:#fff;font-weight:600;}
+
+.product-highlights{
+  background:rgba(255,106,0,0.04);
+  border:1px solid rgba(255,106,0,0.15);
+  border-radius:14px;
+  padding:18px 22px;
+  margin-bottom:28px;
+}
+.product-highlights h4{
+  font-size:0.78rem;text-transform:uppercase;letter-spacing:1.5px;
+  color:var(--accent2);font-weight:700;margin-bottom:12px;
+}
+.highlight-list{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.highlight-list li{
+  font-size:0.875rem;color:#bbb;
+  display:flex;align-items:flex-start;gap:10px;line-height:1.5;
+}
+.highlight-list li::before{
+  content:'▸';color:var(--accent);font-size:0.8rem;margin-top:2px;flex-shrink:0;
+}
+
+.category-page{display:none;padding:50px 60px;min-height:80vh;}
+.category-page h1{
+  font-family:'Syne',sans-serif;
+  font-size:2.6rem;margin-bottom:10px;font-weight:800;letter-spacing:-1px;
+}
+.category-page h1 em{font-style:normal;color:var(--accent);}
+.category-page .subtitle{color:var(--muted);margin-bottom:44px;font-size:1rem;}
+.category-back{
+  background:var(--surface);border:1px solid var(--border);
+  color:#999;padding:10px 22px;border-radius:22px;
+  cursor:pointer;margin-bottom:32px;font-size:0.875rem;
+  display:inline-flex;align-items:center;gap:8px;
+  transition:all 0.25s;font-weight:500;
+}
+.category-back:hover{background:var(--accent);color:#fff;border-color:var(--accent);}
+.category-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:18px;
+}
+
+.product-page{display:none;padding:60px;}
+.product-box{
+  display:flex;gap:60px;
+  background:var(--surface);border-radius:24px;
+  border:1px solid var(--border);
+  padding:44px;overflow:hidden;position:relative;
+}
+.product-box::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,106,0,0.4),transparent);
+}
+.product-box img{
+  width:380px;height:380px;
+  border-radius:16px;
+  object-fit:contain;background:#fff;
+  padding:28px;animation:floatY 4.5s ease-in-out infinite;
+  flex-shrink:0;
+}
+.product-info{flex:1;padding-top:8px;}
+.product-info h2{
+  font-family:'Syne',sans-serif;
+  font-size:2.1rem;font-weight:800;letter-spacing:-0.5px;margin-bottom:8px;
+}
+.product-tagline{
+  color:var(--accent2);font-size:0.9rem;font-weight:500;
+  margin-bottom:18px;font-style:italic;
+}
+.product-info p.product-main-desc{color:#777;line-height:1.85;margin-bottom:24px;font-size:0.97rem;}
+.price-big{
+  font-family:'Syne',sans-serif;
+  font-size:2.4rem;font-weight:800;color:var(--accent);
+  margin-bottom:28px;
+  display:flex;align-items:baseline;gap:4px;
+}
+.price-big span{font-size:1rem;color:var(--muted);font-weight:400;font-family:'DM Sans',sans-serif;}
+.order-btn{
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#fff;padding:15px 32px;border-radius:14px;
+  text-decoration:none;display:inline-flex;
+  align-items:center;gap:10px;
+  font-weight:700;transition:all 0.25s;font-size:1rem;
+  box-shadow:0 8px 30px var(--accent-glow);
+}
+.order-btn:hover{transform:translateY(-2px);box-shadow:0 14px 40px var(--accent-glow);}
+.back-btn{
+  background:var(--surface);border:1px solid var(--border);
+  color:#999;padding:10px 22px;border-radius:22px;
+  cursor:pointer;margin-bottom:30px;font-size:0.875rem;
+  display:inline-flex;align-items:center;gap:8px;
+  transition:all 0.25s;font-weight:500;
+}
+.back-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent);}
+.trust-row{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap;}
+.trust-badge{
+  display:flex;align-items:center;gap:7px;
+  background:rgba(255,255,255,0.03);border:1px solid var(--border);
+  padding:9px 16px;border-radius:12px;font-size:0.8rem;color:#888;
+  transition:border-color 0.25s;
+}
+.trust-badge:hover{border-color:rgba(255,106,0,0.3);}
+
+.contact{
+  display:flex;gap:60px;padding:120px 60px;
+  align-items:flex-start;
+}
+.contact-left{flex:1;}
+.contact-left h2{
+  font-family:'Syne',sans-serif;
+  font-size:2.4rem;font-weight:800;margin-bottom:10px;letter-spacing:-0.5px;
+}
+.contact-left>p{color:var(--muted);margin-bottom:32px;}
+.contact-card{
+  background:var(--surface);border:1px solid var(--border);
+  padding:18px 22px;border-radius:16px;
+  margin-bottom:12px;display:flex;align-items:center;gap:16px;
+  transition:all 0.25s;font-size:0.95rem;
+}
+.contact-card:hover{border-color:rgba(255,106,0,0.3);background:var(--surface2);transform:translateX(4px);}
+.contact-icon{
+  width:40px;height:40px;border-radius:12px;
+  background:var(--accent-soft);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;flex-shrink:0;
+  border:1px solid rgba(255,106,0,0.2);
+}
+.contact-label{font-size:0.72rem;color:var(--muted);margin-bottom:3px;text-transform:uppercase;letter-spacing:1px;}
+.contact-map{flex:1.3;isolation:isolate;contain:layout style;}
+.contact-map iframe{
+  width:100%;height:420px;border:none;
+  border-radius:22px;display:block;
+  will-change:auto;transform:translateZ(0);backface-visibility:hidden;
+  border:1px solid var(--border);
+}
+
+.bottom-section{
+  background:var(--bg);padding:44px 60px;
+  display:flex;justify-content:space-between;align-items:center;
+  border-top:1px solid var(--border);
+}
+.features{display:flex;gap:32px;}
+.feature{display:flex;align-items:center;gap:12px;font-size:0.85rem;}
+.feature-icon{
+  width:36px;height:36px;
+  background:var(--accent-soft);border:1px solid rgba(255,106,0,0.2);
+  border-radius:10px;display:flex;align-items:center;justify-content:center;
+  font-size:1rem;
+}
+.feature-title{font-weight:700;font-size:0.85rem;margin-bottom:2px;}
+.feature-sub{color:var(--muted2);font-size:0.75rem;}
+.social{display:flex;gap:10px;}
+.social a{
+  width:46px;height:46px;background:var(--surface);
+  display:flex;align-items:center;justify-content:center;
+  border-radius:12px;transition:all 0.3s;
+  border:1px solid var(--border);
+}
+.social img{width:22px;filter:brightness(0) invert(1);transition:filter 0.3s;}
+.social a:hover{background:var(--accent);transform:translateY(-3px);box-shadow:0 8px 24px var(--accent-glow);}
+.social a:hover img{filter:brightness(0);}
+.copyright{color:#333;font-size:0.78rem;margin-top:10px;}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.65s ease,transform 0.65s ease;}
+.reveal.visible{opacity:1;transform:none;}
+
+@media(max-width:1200px){
+  .products,.category-grid{grid-template-columns:repeat(3,1fr);}
+}
+@media(max-width:1024px){
+  header{padding:14px 24px;}
+  .hero h1{font-size:3.2rem;}
+  .stats-bar{margin:0 24px;}
+  .story{padding:80px 40px;gap:50px;}
+  .story-text h2{font-size:2.2rem;}
+  .section-header{padding:55px 40px 26px;}
+  .products,.category-grid{grid-template-columns:repeat(3,1fr);padding:0 40px 60px;gap:16px;}
+  .category-page,.product-page{padding:36px 40px;}
+  .product-box{gap:40px;padding:32px;}
+  .product-box img{width:300px;height:300px;}
+  .contact{padding:80px 40px;gap:40px;}
+  .bottom-section{padding:32px 40px;}
+  .section-divider{margin:0 40px;}
+  .promo-banner{margin:0 40px;}
+}
+@media(max-width:767px){
+  header{padding:12px 16px;gap:12px;}
+  nav{display:none;}
+  .whatsapp-btn{padding:9px 14px;font-size:0.82rem;}
+  .hero{padding:100px 16px 80px;}
+  .hero h1{font-size:2.3rem;letter-spacing:-0.8px;}
+  .hero p{font-size:0.97rem;}
+  .hero-btns{gap:10px;}
+  .btn-primary,.btn-secondary{padding:13px 22px;font-size:0.875rem;}
+  .stats-bar{margin:0 16px;flex-wrap:wrap;border-radius:14px;}
+  .stat-item{flex:1 1 45%;padding:22px 12px;border-right:none;border-bottom:1px solid var(--border);}
+  .stat-item:nth-child(odd){border-right:1px solid var(--border);}
+  .stat-item:nth-last-child(-n+2){border-bottom:none;}
+  .stat-num{font-size:1.6rem;}
+  .story{flex-direction:column;padding:55px 16px;gap:32px;}
+  .story-text{max-width:100%;}
+  .story-text h2{font-size:2rem;}
+  .story-image img{height:280px;}
+  .section-header{padding:44px 16px 18px;flex-wrap:wrap;gap:12px;}
+  .section-header-left h2{font-size:1.5rem;}
+  .products,.category-grid{grid-template-columns:1fr 1fr;padding:0 16px 55px;gap:12px;}
+  .card-img-wrap{height:160px;}
+  .card-content{padding:12px 14px 14px;}
+  .card-content h3{font-size:0.85rem;}
+  .price{font-size:0.9rem;}
+  .section-divider{margin:0 16px;}
+  .promo-banner{margin:0 16px;padding:28px 22px;flex-direction:column;gap:20px;}
+  .promo-text h3{font-size:1.3rem;}
+  .category-page{padding:22px 16px;}
+  .category-page h1{font-size:1.9rem;}
+  .product-page{padding:22px 16px;}
+  .product-box{flex-direction:column;padding:22px;gap:22px;}
+  .product-box img{width:100%;height:220px;animation:none;}
+  .product-info h2{font-size:1.6rem;}
+  .price-big{font-size:1.8rem;}
+  .order-btn{width:100%;justify-content:center;}
+  .contact{flex-direction:column;padding:55px 16px;gap:32px;}
+  .contact-left h2{font-size:1.9rem;}
+  .contact-map iframe{height:300px;}
+  .bottom-section{flex-direction:column;gap:24px;padding:32px 16px;text-align:center;}
+  .features{flex-direction:column;gap:16px;align-items:center;}
+  .product-specs{gap:7px;}
+  .spec-tag{font-size:0.74rem;padding:6px 11px;}
+}
+@media(max-width:380px){
+  .hero h1{font-size:1.85rem;}
+  .products,.category-grid{grid-template-columns:1fr;}
+  .stat-item{flex:1 1 100%;border-right:none !important;}
+  .stat-item:nth-last-child(-n+2){border-bottom:1px solid var(--border);}
+  .stat-item:last-child{border-bottom:none;}
+}
+</style>
+</head>
+
+<body>
+
+<header id="mainHeader">
+<a class="logo" onclick="showHome()" href="#">
+  <img
+    class="logo-img"
+    src="images/lo.png"
+    alt="Maazim Market Logo"
+    onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+  >
+  <div style="display:none;width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#ff6a00,#ff9a3c);align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;box-shadow:0 4px 20px rgba(255,106,0,0.35);">🛍️</div>
+  <h2>Maazim <span>Market</span></h2>
+</a>
+
+<nav>
+  <a onclick="showHome()" id="nav-home" class="active">Home</a>
+  <a onclick="showCategory('electronics')" id="nav-electronics">Electronics</a>
+  <a onclick="showCategory('fitness')" id="nav-fitness">Fitness</a>
+  <a onclick="showCategory('machines')" id="nav-machines">Machines</a>
+  <a onclick="showHome(); setTimeout(()=>document.getElementById('contact').scrollIntoView({behavior:'smooth'}),100)" id="nav-contact">Contact</a>
+</nav>
+
+<a href="https://wa.me/252634866515" target="_blank" class="whatsapp-btn">
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  <span>WhatsApp</span>
+</a>
+</header>
+
+<!-- HOME PAGE -->
+<div id="homePage">
+
+  <section class="hero" id="home">
+    <div class="hero-glow"></div>
+    <div class="hero-badge"><span class="dot"></span>🇸🇴 Proudly serving Hargeisa</div>
+    <h1>Shop <em>Premium</em><br>Products Online</h1>
+    <p>Electronics, fitness supplements, and home machines — delivered to you in Hargeisa with speed and care.</p>
+    <div class="hero-btns">
+      <a href="#elec-section" class="btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        Shop Now
+      </a>
+      <button class="btn-secondary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Contact Us</button>
+    </div>
+  </section>
+
+  <div class="stats-bar">
+    <div class="stat-item reveal delay-1">
+      <div class="stat-num">500+</div>
+      <div class="stat-label">Happy Customers</div>
+    </div>
+    <div class="stat-item reveal delay-2">
+      <div class="stat-num">30+</div>
+      <div class="stat-label">Products</div>
+    </div>
+    <div class="stat-item reveal delay-3">
+      <div class="stat-num">24/7</div>
+      <div class="stat-label">Support</div>
+    </div>
+    <div class="stat-item reveal delay-4">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Satisfaction</div>
+    </div>
+  </div>
+
+  <section class="story">
+    <div class="story-text reveal animate-fadeLeft">
+      <div class="badge-label">Our Story</div>
+      <h2>Built for Hargeisa,<br>Designed for You</h2>
+      <p>Maazim Online Market was built right here in Hargeisa, Somaliland — to make shopping simple, fast, and reliable for our community.</p>
+      <p>We bring you the latest electronics, genuine fitness supplements, and essential home machines — all at honest prices with personal service you can trust.</p>
+      <a href="https://wa.me/252634866515" target="_blank" class="btn-primary" style="display:inline-flex;margin-top:14px;">
+        Get in Touch
+      </a>
+    </div>
+    <div class="story-image reveal animate-fadeRight">
+      <img src="images/us.jpeg" onerror="this.src='https://placehold.co/600x440/111/222?text=Maazim+Market'">
+      <div class="story-image-frame"></div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <div class="section-header reveal" id="elec-section">
+    <div class="section-header-left">
+      <h2>📱 Electronics</h2>
+      <p>Latest phones & laptops at unbeatable prices</p>
+    </div>
+    <a class="see-more-link" onclick="showCategory('electronics')">See all <span class="arr">→</span></a>
+  </div>
+  <section class="products" id="elec"></section>
+
+  <div class="section-divider"></div>
+
+  <div class="promo-banner reveal">
+    <div class="promo-text">
+      <h3>Need help choosing? <span>We've got you.</span></h3>
+      <p>Message us on WhatsApp and our team will guide you to the perfect product.</p>
+    </div>
+    <a href="https://wa.me/252634866515" target="_blank" class="btn-primary">Chat on WhatsApp</a>
+  </div>
+
+  <div class="section-divider" style="margin-top:0;"></div>
+
+  <div class="section-header reveal" id="fit-section">
+    <div class="section-header-left">
+      <h2>💪 Fitness</h2>
+      <p>Supplements & gear to power your performance</p>
+    </div>
+    <a class="see-more-link" onclick="showCategory('fitness')">See all <span class="arr">→</span></a>
+  </div>
+  <section class="products" id="fit"></section>
+
+  <div class="section-divider"></div>
+
+  <div class="section-header reveal" id="machines-section">
+    <div class="section-header-left">
+      <h2>🏠 Machines</h2>
+      <p>Home & kitchen appliances for everyday life</p>
+    </div>
+    <a class="see-more-link" onclick="showCategory('machines')">See all <span class="arr">→</span></a>
+  </div>
+  <section class="products" id="mach"></section>
+
+  <section id="contact" class="contact">
+    <div class="contact-left reveal animate-fadeLeft">
+      <div class="badge-label">Get in Touch</div>
+      <h2>Contact Us</h2>
+      <p>We're here to help. Reach out on WhatsApp or find us in Hargeisa.</p>
+      <div class="contact-card">
+        <div class="contact-icon">📧</div>
+        <div>
+          <div class="contact-label">Email</div>
+          maazimonline@gmail.com
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">📞</div>
+        <div>
+          <div class="contact-label">Phone</div>
+          (+252) 63 4866515
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-label">Location</div>
+          Hargeisa, Somaliland
+        </div>
+      </div>
+    </div>
+    <div class="contact-map">
+      <iframe
+        loading="lazy"
+        src="https://www.openstreetmap.org/export/embed.html?bbox=44.0500%2C9.5500%2C44.0800%2C9.5700&layer=mapnik&marker=9.5600%2C44.0650"
+        title="Maazim Market — Rakuub Road 1, Hargeisa"
+      ></iframe>
+    </div>
+  </section>
+
+  <div class="bottom-section">
+    <div>
+      <div class="features">
+        <div class="feature">
+          <div class="feature-icon">✅</div>
+          <div>
+            <div class="feature-title">100% Satisfaction</div>
+            <div class="feature-sub">Guaranteed quality</div>
+          </div>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">🔒</div>
+          <div>
+            <div class="feature-title">Secure Payments</div>
+            <div class="feature-sub">Always protected</div>
+          </div>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">🎧</div>
+          <div>
+            <div class="feature-title">24/7 Support</div>
+            <div class="feature-sub">Always here for you</div>
+          </div>
+        </div>
+      </div>
+      <div class="copyright">© 2026 Maazim Online Market. All rights reserved.</div>
+    </div>
+    <div class="social">
+      <a href=https://www.facebook.com/share/1BuHtPZv6x/?mibextid=wwXIfr>
+        <img src="https://img.icons8.com/ios-filled/50/ffffff/facebook-new.png"/>
+      </a>
+      <a href="https://www.tiktok.com/@maazimonline.com" target="_blank" title="TikTok">
+        <img src="https://img.icons8.com/ios-filled/50/ffffff/tiktok.png"/>
+      </a>
+      <a href="https://www.instagram.com/maazim_brands/" target="_blank" title="Instagram">
+        <img src="https://img.icons8.com/ios-filled/50/ffffff/instagram-new.png"/>
+      </a>
+    </div>
+  </div>
+
+</div><!-- end homePage -->
+
+<!-- CATEGORY PAGE -->
+<div class="category-page" id="categoryPage">
+  <button class="category-back" onclick="showHome()">← Back to Home</button>
+  <h1 id="categoryTitle">Category</h1>
+  <p class="subtitle" id="categorySubtitle"></p>
+  <div class="category-grid" id="categoryGrid"></div>
+</div>
+
+<!-- PRODUCT PAGE -->
+<section class="product-page" id="productPage">
+  <button class="back-btn" onclick="goBack()">← Back</button>
+  <div class="product-box">
+    <img id="pImg" alt="Product">
+    <div class="product-info">
+      <h2 id="pTitle"></h2>
+      <div class="product-tagline" id="pTagline"></div>
+      <p class="product-main-desc" id="pDesc"></p>
+      <div class="product-specs" id="pSpecs"></div>
+      <div class="product-highlights" id="pHighlights">
+        <h4>Key Features</h4>
+        <ul class="highlight-list" id="pHighlightList"></ul>
+      </div>
+      <div class="price-big" id="pPrice"></div>
+      <a id="orderBtn" class="order-btn" target="_blank">Order</a>
+      <div class="trust-row">
+        <div class="trust-badge">✅ Genuine product</div>
+        <div class="trust-badge">🚚 Fast delivery</div>
+        <div class="trust-badge">💬 24/7 support</div>
+        <div class="trust-badge">↩️ Easy returns</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+const phone = "252634866515";
+
+// ─────────────────────────────────────────────
+//  PRODUCT DATA  — each product now has:
+//    name, price, img
+//    tagline   — one-line marketing hook
+//    desc      — 2-sentence overview
+//    specs     — array of { label, value } key facts
+//    highlights — array of bullet-point features
+// ─────────────────────────────────────────────
+
+const fitnessProducts = [
+  {
+    name: "APPLIED NUTRITION CREATINE",
+    price: 25,
+    img: "images/cre1.jpg",
+    tagline: "Explosive power, every rep.",
+    desc: "Applied Nutrition Creatine delivers pharmaceutical-grade creatine monohydrate to rapidly saturate your muscles for maximum strength output. Unflavoured and ultra-fine milled, it mixes instantly into any shake or drink.",
+    specs: [
+      { label: "Form", value: "Micronised Powder" },
+      { label: "Serving Size", value: "5 g" },
+      { label: "Flavour", value: "Unflavoured" },
+      { label: "Best For", value: "Strength & Power" }
+    ],
+    highlights: [
+      "Increases ATP re-synthesis for explosive lifting performance",
+      "Supports lean muscle volume and intramuscular water retention",
+      "No fillers, no artificial colours — pure creatine monohydrate",
+      "Third-party tested for banned substances"
+    ]
+  },
+  {
+    name: "Whey Protein",
+    price: 78,
+    img: "images/whey.jpeg",
+    tagline: "Rebuild faster. Grow harder.",
+    desc: "A premium whey protein blend delivering fast-absorbing amino acids straight to your muscles within minutes of your workout. High in BCAA content to accelerate muscle repair and support lean mass growth.",
+    specs: [
+      { label: "Protein Per Serving", value: "~25 g" },
+      { label: "Protein Source", value: "Whey Concentrate/Isolate" },
+      { label: "Key Amino Acids", value: "BCAAs + EAAs" },
+      { label: "Best For", value: "Muscle Building & Recovery" }
+    ],
+    highlights: [
+      "Fast-digesting formula ideal for post-workout recovery",
+      "High leucine content to maximally trigger muscle protein synthesis",
+      "Low sugar, low fat — clean macros that support body composition",
+      "Rich, smooth flavour profile with no chalky aftertaste"
+    ]
+  },
+  {
+    name: "GOLD CREATINE",
+    price: 25,
+    img: "images/gold.webp",
+    tagline: "The gold standard for strength gains.",
+    desc: "Gold Creatine is a premium-grade creatine monohydrate supplement engineered for athletes who demand proven performance. Each serving provides a full clinical dose to support peak power and reduce fatigue during high-intensity training.",
+    specs: [
+      { label: "Form", value: "Fine Powder" },
+      { label: "Serving Size", value: "5 g" },
+      { label: "Grade", value: "Pharmaceutical" },
+      { label: "Best For", value: "Power & Endurance" }
+    ],
+    highlights: [
+      "Full 5 g clinical dose per serving — no under-dosing",
+      "Improves repeated-sprint performance and high-intensity output",
+      "Supports increased bench press, squat, and deadlift numbers",
+      "Stackable with pre-workout, protein, and BCAAs"
+    ]
+  },
+  {
+    name: "PURE CREATINE",
+    price: 25,
+    img: "images/pure.png",
+    tagline: "Nothing extra. Just results.",
+    desc: "Pure Creatine is stripped-back supplementation at its finest — 100% creatine monohydrate with zero additives, fillers, or artificial ingredients. Perfect for athletes who want a clean, no-nonsense addition to their stack.",
+    specs: [
+      { label: "Purity", value: "100% Creatine Monohydrate" },
+      { label: "Additives", value: "None" },
+      { label: "Serving Size", value: "5 g" },
+      { label: "Best For", value: "Clean Bulking & Strength" }
+    ],
+    highlights: [
+      "Single-ingredient formula — zero compromise on purity",
+      "Mixes easily into water, juice, or protein shakes",
+      "Supports muscle cell volumisation and full muscle pumps",
+      "Suitable for vegetarians and vegans"
+    ]
+  },
+  {
+    name: "ISO100",
+    price: 25,
+    img: "images/iso.jpg",
+    tagline: "Hydrolysed. Ultra-fast. Ultra-lean.",
+    desc: "ISO100 is Dymatize's flagship hydrolysed whey protein isolate — one of the fastest-absorbing proteins available, designed for serious athletes who need rapid post-workout nutrition. Extremely low in fat, carbs, and lactose for a clean, lean profile.",
+    specs: [
+      { label: "Protein Type", value: "Hydrolysed Whey Isolate" },
+      { label: "Protein Per Serving", value: "~25 g" },
+      { label: "Fat", value: "< 1 g per serving" },
+      { label: "Best For", value: "Lean Muscle & Fast Recovery" }
+    ],
+    highlights: [
+      "Hydrolysed for fastest possible amino acid absorption",
+      "Less than 1 g fat and 1 g sugar per serving",
+      "Gluten-free and suitable for lactose-sensitive individuals",
+      "Mixes instantly with a spoon — no blender needed"
+    ]
+  },
+  {
+    name: "CREATINE MONOHYDRATE",
+    price: 25,
+    img: "images/mono.webp",
+    tagline: "The world's most researched performance supplement.",
+    desc: "Creatine Monohydrate is the most extensively studied sports supplement on the market, with decades of research confirming its effectiveness for strength, power, and muscle mass. This batch provides pharmaceutical-purity creatine at a full clinical serving size.",
+    specs: [
+      { label: "Form", value: "Monohydrate Powder" },
+      { label: "Serving Size", value: "5 g" },
+      { label: "Research Backing", value: "500+ clinical studies" },
+      { label: "Best For", value: "Strength, Size & Performance" }
+    ],
+    highlights: [
+      "Clinically proven to increase maximum strength and power output",
+      "Promotes lean muscle gain through intracellular water retention",
+      "Supports faster recovery between sets and between sessions",
+      "Safe for long-term use with no cycling required"
+    ]
+  },
+  {
+    name: "AMINO FUEL",
+    price: 33,
+    img: "images/am.jfif",
+    tagline: "Feed your muscle. Fuel your workout.",
+    desc: "Amino Fuel delivers a comprehensive essential and branched-chain amino acid matrix to support muscle endurance, reduce breakdown during training, and accelerate post-exercise recovery. Ideal for use intra-workout or any time throughout the day.",
+    specs: [
+      { label: "Formula", value: "EAA + BCAA Blend" },
+      { label: "Key Ratio", value: "2:1:1 BCAA Ratio" },
+      { label: "Usage", value: "Intra or Post-Workout" },
+      { label: "Best For", value: "Endurance & Muscle Preservation" }
+    ],
+    highlights: [
+      "Full spectrum of 9 essential amino acids the body cannot produce",
+      "2:1:1 BCAA ratio (leucine, isoleucine, valine) for optimal muscle signalling",
+      "Prevents catabolism (muscle breakdown) during long or fasted training",
+      "Refreshing flavour makes it easy to drink during intense sessions"
+    ]
+  },
+  {
+    name: "REAL MASS",
+    price: 25,
+    img: "images/real.webp",
+    tagline: "Serious size for hard gainers.",
+    desc: "Real Mass is a high-calorie mass gainer formulated specifically for individuals who struggle to consume enough calories and protein from food alone. Each serving packs a powerful combination of complex carbohydrates, quality protein, and healthy fats to support rapid weight and muscle gain.",
+    specs: [
+      { label: "Calories Per Serving", value: "~600–700 kcal" },
+      { label: "Protein Per Serving", value: "~50 g" },
+      { label: "Carbohydrates", value: "Complex + Simple Blend" },
+      { label: "Best For", value: "Mass Gaining & Hard Gainers" }
+    ],
+    highlights: [
+      "Calorie-dense formula ideal for bulking phases",
+      "Blend of fast and slow-release proteins for 24-hour muscle support",
+      "Complex carbohydrates help replenish glycogen stores post-workout",
+      "Added creatine and glutamine to enhance recovery and growth"
+    ]
+  }
+];
+
+const electronicsProducts = [
+  {
+    name: "iPhone 17 Pro Max",
+    price: 1529,
+    img: "images/17b.jpg",
+    tagline: "Apple's most powerful iPhone. Ever.",
+    desc: "The iPhone 17 Pro Max is Apple's pinnacle of mobile engineering — featuring the blazing-fast A18 Pro chip, a surgical-grade titanium frame, and a quad-camera system that redefines mobile photography. This is the phone for those who accept nothing less than the best.",
+    specs: [
+      { label: "Chip", value: "Apple A18 Pro" },
+      { label: "Display", value: "6.9\" Super Retina XDR, 120Hz ProMotion" },
+      { label: "Camera", value: "48MP Main + 48MP Ultra-Wide + 12MP 5× Tele" },
+      { label: "Storage", value: "256 GB / 512 GB / 1 TB" }
+    ],
+    highlights: [
+      "A18 Pro chip with 6-core GPU delivers desktop-class performance on mobile",
+      "Titanium aerospace-grade frame — stronger and lighter than stainless steel",
+      "5× optical zoom telephoto with tetraprism design for stunning long-range shots",
+      "ProRes video recording at up to 4K 120fps — professional cinema in your pocket",
+      "Action Button fully customisable for quick one-press shortcuts",
+      "All-day battery life with MagSafe and USB-C fast charging support"
+    ]
+  },
+  {
+    name: "iPhone 15 Pro Max",
+    price: 675,
+    img: "images/iphone15y.avif",
+    tagline: "Titanium. Powerful. Brilliant.",
+    desc: "The iPhone 15 Pro Max introduced Apple's first titanium smartphone design alongside the game-changing A17 Pro chip and a 5× tetraprism telephoto camera. It remains one of the most capable smartphones on the market today.",
+    specs: [
+      { label: "Chip", value: "Apple A17 Pro" },
+      { label: "Display", value: "6.7\" Super Retina XDR, 120Hz ProMotion" },
+      { label: "Camera", value: "48MP Main + 12MP Ultra-Wide + 12MP 5× Tele" },
+      { label: "Connector", value: "USB-C (USB 3)" }
+    ],
+    highlights: [
+      "World's first 3-nanometre chip in a smartphone — unmatched efficiency",
+      "Grade 5 titanium body — used in aerospace and medical implants",
+      "5× optical zoom tetraprism telephoto for professional-level long shots",
+      "Action Button replaces mute switch for fully customisable quick actions",
+      "USB-C with USB 3 speeds — transfer 4K video up to 20× faster"
+    ]
+  },
+  {
+    name: "iPhone 14 Pro Max",
+    price: 540,
+    img: "images/14c.webp",
+    tagline: "Always-On. Always Aware.",
+    desc: "The iPhone 14 Pro Max was Apple's first iPhone with an Always-On display and the revolutionary Dynamic Island — a new way to interact with live notifications and activities. Powered by the A16 Bionic chip, it delivers flagship performance at an exceptional value.",
+    specs: [
+      { label: "Chip", value: "Apple A16 Bionic" },
+      { label: "Display", value: "6.7\" Always-On Super Retina XDR, 120Hz" },
+      { label: "Camera", value: "48MP Main + 12MP Ultra-Wide + 12MP 3× Tele" },
+      { label: "Battery", value: "Up to 29 hrs video playback" }
+    ],
+    highlights: [
+      "Always-On display shows time, widgets, and alerts even when locked",
+      "Dynamic Island seamlessly integrates alerts and Live Activities",
+      "48MP main camera with second-generation sensor-shift OIS",
+      "ProRes video capture up to 4K 30fps for cinematic content creation",
+      "Crash Detection and Emergency SOS via satellite for safety anywhere"
+    ]
+  },
+  {
+    name: "iPhone 13 Pro Max",
+    price: 485,
+    img: "images/13c.jpg",
+    tagline: "ProMotion. Pro camera. Pro battery.",
+    desc: "The iPhone 13 Pro Max introduced Apple's ProMotion 120Hz adaptive display, triple professional-grade cameras with macro photography, and the longest battery life ever in an iPhone at the time. A still-excellent all-rounder.",
+    specs: [
+      { label: "Chip", value: "Apple A15 Bionic" },
+      { label: "Display", value: "6.7\" Super Retina XDR, 120Hz ProMotion" },
+      { label: "Camera", value: "12MP Main + 12MP Ultra-Wide + 12MP 3× Tele" },
+      { label: "Battery", value: "Up to 28 hrs video playback" }
+    ],
+    highlights: [
+      "120Hz ProMotion display that adapts from 10Hz to 120Hz for buttery scrolling",
+      "Macro photography lets you shoot subjects as close as 2 cm away",
+      "Cinematic Mode records video with rack-focus depth-of-field effects",
+      "3× optical zoom with sensor-shift OIS for sharp, stable telephoto shots",
+      "Exceptional battery life — the biggest battery ever in a standard iPhone model at launch"
+    ]
+  },
+  {
+    name: "HP ALL IN ONE",
+    price: 425,
+    img: "images/hp.avif",
+    tagline: "Everything you need. One elegant machine.",
+    desc: "HP's All-in-One desktop combines a high-resolution display, powerful processor, and fast SSD storage into a single sleek unit — eliminating desk clutter without sacrificing performance. Perfect for home offices, students, and everyday professionals.",
+    specs: [
+      { label: "Processor", value: "Intel Core i5 / i7 (varies)" },
+      { label: "Display", value: "21.5\" or 24\" Full HD IPS" },
+      { label: "Storage", value: "SSD + HDD Combo" },
+      { label: "OS", value: "Windows 11" }
+    ],
+    highlights: [
+      "Space-saving all-in-one design — screen, CPU, and speakers in one unit",
+      "Fast SSD boot drive for instant start-up and snappy application loading",
+      "Vibrant IPS display with wide viewing angles — perfect for productivity",
+      "Built-in HD webcam and microphone for video calls and online meetings",
+      "Multiple USB-A and USB-C ports plus HDMI for versatile connectivity"
+    ]
+  },
+  {
+    name: "ACER NITRO 15",
+    price: 1245,
+    img: "images/acer.jfif",
+    tagline: "Gaming-grade power. Everyday hustle.",
+    desc: "The Acer Nitro 15 is a high-performance gaming and content-creation laptop featuring a dedicated NVIDIA graphics card and a high-refresh-rate IPS display. Whether gaming, video editing, or running heavy workloads, the Nitro 15 handles it all.",
+    specs: [
+      { label: "Processor", value: "Intel Core i7 / AMD Ryzen 7" },
+      { label: "GPU", value: "NVIDIA GeForce RTX Series" },
+      { label: "Display", value: "15.6\" FHD IPS 144Hz" },
+      { label: "RAM", value: "16 GB DDR5" }
+    ],
+    highlights: [
+      "NVIDIA RTX discrete GPU for smooth gaming and GPU-accelerated rendering",
+      "144Hz IPS display eliminates screen tearing for fluid, competitive gaming",
+      "Dual-fan CoolBoost thermal system keeps performance sustained under load",
+      "PCIe Gen 4 NVMe SSD delivers ultra-fast game and application load times",
+      "Backlit keyboard with 4-zone RGB lighting for late-night productivity"
+    ]
+  },
+  {
+    name: "HP 830 X360",
+    price: 265,
+    img: "images/840.webp",
+    tagline: "Bend to your workflow.",
+    desc: "The HP EliteBook 830 x360 is a convertible 2-in-1 business laptop that transforms between laptop, tent, stand, and tablet modes. Its military-grade durability and enterprise security features make it ideal for professionals on the move.",
+    specs: [
+      { label: "Processor", value: "Intel Core i5 / i7" },
+      { label: "Display", value: "13.3\" FHD Touch IPS" },
+      { label: "Form Factor", value: "360° Convertible 2-in-1" },
+      { label: "Security", value: "Fingerprint + HP Sure Start" }
+    ],
+    highlights: [
+      "360° hinge converts between laptop, tablet, tent, and presentation modes",
+      "Military-grade MIL-STD-810H tested for drops, dust, and temperature extremes",
+      "HP Sure Start BIOS protection guards against firmware-level attacks",
+      "Fast-charging battery reaches 50% in 30 minutes",
+      "Thin, light chassis under 1.4 kg — built to travel with you"
+    ]
+  },
+  {
+    name: "LENOVO YOGA X1",
+    price: 265,
+    img: "images/x1.webp",
+    tagline: "Business-class. Carbon-light.",
+    desc: "The Lenovo ThinkPad X1 Yoga is the gold standard in business ultrabooks — built from carbon fibre, certified to 12 military-grade specifications, and loaded with enterprise-grade security tools. A legendary machine trusted by executives worldwide.",
+    specs: [
+      { label: "Processor", value: "Intel Core i7 vPro" },
+      { label: "Display", value: "14\" WUXGA IPS Touch Anti-glare" },
+      { label: "Chassis", value: "Carbon Fibre + Magnesium Alloy" },
+      { label: "Security", value: "IR Camera + Fingerprint + ThinkShutter" }
+    ],
+    highlights: [
+      "Carbon fibre and magnesium construction — incredibly rigid yet feather-light",
+      "12 MIL-SPEC certifications covering humidity, altitude, shock, and vibration",
+      "ThinkShutter physical webcam cover for hardware-level privacy",
+      "ThinkPad's legendary keyboard — widely considered the best on any laptop",
+      "360° hinge for flexible laptop, tablet, and presentation modes"
+    ]
+  },
+  {
+    name: "DJI OSMO POCKET 3",
+    price: 469,
+    img: "images/osmo.jpg",
+    tagline: "Cinema-smooth. Pocket-sized.",
+    desc: "The DJI Osmo Pocket 3 is the world's smallest 3-axis gimbal camera, featuring a large 1-inch CMOS sensor and a 2-inch rotatable touchscreen. It delivers buttery-smooth, professional-quality video that fits in your shirt pocket.",
+    specs: [
+      { label: "Sensor", value: "1-Inch CMOS" },
+      { label: "Video", value: "4K 120fps / 1080p 240fps" },
+      { label: "Stabilisation", value: "3-Axis Motorised Gimbal" },
+      { label: "Display", value: "2\" Rotatable Touchscreen" }
+    ],
+    highlights: [
+      "1-inch sensor captures stunning detail in low-light environments",
+      "3-axis gimbal eliminates all shake — footage looks professionally stabilised",
+      "4K 120fps slow-motion for dramatic, cinematic highlight reels",
+      "Rotatable touchscreen switches between portrait and landscape instantly",
+      "Up to 166 minutes of continuous recording on a single charge"
+    ]
+  },
+  {
+    name: "PlayStation 5",
+    price: 570,
+    img: "images/ps1.webp",
+    tagline: "Play has no limits.",
+    desc: "The PlayStation 5 is Sony's flagship next-generation gaming console, powered by a custom AMD Zen 2 CPU and RDNA 2 GPU delivering breathtaking 4K visuals, ray-traced lighting, and near-instant load times via an ultra-high-speed SSD.",
+    specs: [
+      { label: "CPU", value: "AMD Zen 2, 8-Core 3.5 GHz" },
+      { label: "GPU", value: "AMD RDNA 2, 10.28 TFLOPS" },
+      { label: "Storage", value: "825 GB Custom NVMe SSD" },
+      { label: "Output", value: "Up to 8K / 4K 120fps" }
+    ],
+    highlights: [
+      "Ultra-high-speed SSD cuts load times from minutes to seconds",
+      "Ray tracing support for lifelike reflections, shadows, and global illumination",
+      "DualSense controller with haptic feedback and adaptive triggers for immersive gameplay",
+      "Tempest 3D AudioTech places you inside the game's soundscape",
+      "Backwards compatible with the vast majority of PS4 titles"
+    ]
+  },
+  {
+    name: "PORODO FITPULSE PRO",
+    price: 49,
+    img: "images/wa.webp",
+    tagline: "Your health. On your wrist.",
+    desc: "The Porodo FitPulse Pro is a feature-packed smart health watch combining continuous heart rate monitoring, SpO₂ tracking, sleep analysis, and multi-sport modes in a stylish, water-resistant wearable. Stay connected and stay on top of your wellness 24/7.",
+    specs: [
+      { label: "Display", value: "1.7\" HD Colour Touchscreen" },
+      { label: "Health Sensors", value: "HR + SpO₂ + Stress" },
+      { label: "Water Resistance", value: "IP67" },
+      { label: "Battery Life", value: "Up to 7 days" }
+    ],
+    highlights: [
+      "Continuous 24/7 heart rate and blood oxygen (SpO₂) monitoring",
+      "Sleep tracking with REM, light, and deep sleep stage analysis",
+      "20+ sport modes including running, cycling, swimming, and HIIT",
+      "Smart notifications for calls, messages, and app alerts from your phone",
+      "IP67 water-resistant — safe for rain, splashes, and handwashing"
+    ]
+  },
+  {
+    name: "GREEN LION POWER BANK",
+    price: 55,
+    img: "images/pa.jfif",
+    tagline: "Your charge, wherever you go.",
+    desc: "The Green Lion Power Bank combines high-capacity battery storage with fast-charging technology, letting you recharge multiple devices quickly on the go. Slim, durable, and airline-approved — it's the portable power solution you can always rely on.",
+    specs: [
+      { label: "Capacity", value: "20,000 mAh" },
+      { label: "Output", value: "USB-A + USB-C PD" },
+      { label: "Fast Charge", value: "PD 22.5W" },
+      { label: "Weight", value: "Lightweight & Compact" }
+    ],
+    highlights: [
+      "20,000 mAh capacity — enough to charge most smartphones 4–5 times",
+      "USB-C Power Delivery charges laptops, iPads, and phones at full speed",
+      "Simultaneous multi-device charging via dual output ports",
+      "LED battery indicator shows remaining charge at a glance",
+      "Airline-approved capacity — safe to take in carry-on luggage"
+    ]
+  }
+];
+
+const machineProducts = [
+  {
+    name: "FASCIAL GUN",
+    price: 17,
+    img: "images/gun.jpg",
+    tagline: "Deep tissue recovery. Professional-grade.",
+    desc: "The Fascial Gun is a percussive therapy massage device that targets deep muscle tissue to relieve soreness, improve circulation, and speed up recovery after intense workouts. Multiple speed settings and interchangeable heads let you tailor treatment to every muscle group.",
+    specs: [
+      { label: "Speed Levels", value: "3–6 Adjustable Levels" },
+      { label: "Noise Level", value: "< 50 dB (Whisper Quiet)" },
+      { label: "Heads Included", value: "4 Attachment Heads" },
+      { label: "Battery", value: "Rechargeable via USB-C" }
+    ],
+    highlights: [
+      "Percussive therapy penetrates 10–12 mm deep into muscle tissue",
+      "Relieves DOMS (delayed onset muscle soreness) significantly faster",
+      "Multiple attachment heads for large muscle groups, joints, and trigger points",
+      "Whisper-quiet motor — use at home or in the gym without disturbing others",
+      "Ergonomic non-slip handle for comfortable one-handed use on back and shoulders"
+    ]
+  },
+  {
+    name: "SILVER CREST",
+    price: 25,
+    img: "images/silv.jpg",
+    tagline: "Precision performance for your kitchen.",
+    desc: "The Silver Crest kitchen appliance combines German-engineered reliability with practical smart features for the modern home. Compact in design but powerful in output, it handles daily kitchen tasks with consistent, professional results.",
+    specs: [
+      { label: "Brand Origin", value: "Germany" },
+      { label: "Power", value: "600–800W" },
+      { label: "Voltage", value: "220–240V (50Hz)" },
+      { label: "Build", value: "BPA-Free Food-Safe Materials" }
+    ],
+    highlights: [
+      "German engineering ensures long-lasting, dependable daily performance",
+      "Compact footprint fits neatly on any kitchen countertop",
+      "Food-safe BPA-free components for safe everyday cooking use",
+      "Overheat protection shuts the unit off automatically to prevent damage",
+      "Easy-clean detachable parts — most components are dishwasher safe"
+    ]
+  },
+  {
+    name: "GREEN LION FAN",
+    price: 35,
+    img: "images/green.WEBP",
+    tagline: "Cool air. Quiet power.",
+    desc: "The Green Lion Fan delivers powerful, consistent airflow in a compact, energy-efficient package. With multiple speed settings and a whisper-quiet motor, it's designed for all-day comfort in bedrooms, offices, or living rooms.",
+    specs: [
+      { label: "Speed Settings", value: "3 Levels" },
+      { label: "Noise Level", value: "Ultra-Low dB" },
+      { label: "Power", value: "Low Energy Consumption" },
+      { label: "Size", value: "Compact Desktop/Tower" }
+    ],
+    highlights: [
+      "3-speed settings from gentle breeze to powerful cooling airflow",
+      "Ultra-quiet operation — whisper-level noise won't disturb sleep or focus",
+      "360° oscillation spreads cool air evenly across the entire room",
+      "Lightweight and portable — move it between rooms in seconds",
+      "Energy-efficient motor keeps electricity costs low during extended use"
+    ]
+  },
+  {
+    name: "QUICK FOOD CHOPPER",
+    price: 10,
+    img: "images/ch.jpg",
+    tagline: "Chop smarter. Cook faster.",
+    desc: "The Quick Food Chopper is a compact, pull-string manual chopper that minces onions, herbs, garlic, and vegetables in seconds — no electricity, no setup, no mess. A must-have kitchen gadget that makes daily meal prep effortless.",
+    specs: [
+      { label: "Type", value: "Manual Pull-String Chopper" },
+      { label: "Capacity", value: "500 ml Bowl" },
+      { label: "Blades", value: "Stainless Steel Multi-Blade" },
+      { label: "Power", value: "No Electricity Required" }
+    ],
+    highlights: [
+      "Razor-sharp stainless steel blades chop with precision and speed",
+      "500 ml capacity handles a full onion, garlic bulb, or bunch of herbs",
+      "Pull-string mechanism delivers powerful chopping with zero electricity",
+      "Non-slip base stays firmly in place while chopping",
+      "Completely dishwasher safe — cleanup takes under 30 seconds"
+    ]
+  },
+  {
+    name: "ELECTRIC FAN",
+    price: 30,
+    img: "images/FAN.AVIF",
+    tagline: "Powerful cooling. Built for Hargeisa heat.",
+    desc: "This high-performance electric fan delivers wide-angle, powerful airflow to cool large rooms efficiently. With a sturdy build and multiple speed settings, it's designed to run reliably for hours in even the hottest conditions.",
+    specs: [
+      { label: "Fan Type", value: "Tower / Stand Fan" },
+      { label: "Speed Settings", value: "3 Levels" },
+      { label: "Coverage", value: "Large Room Coverage" },
+      { label: "Voltage", value: "220V / 50Hz" }
+    ],
+    highlights: [
+      "High-torque motor delivers strong, steady airflow even at low speed settings",
+      "Wide oscillation angle covers the entire room with one unit",
+      "Stable weighted base prevents tipping — safe around children and pets",
+      "Simple mechanical controls with no complicated programming needed",
+      "Designed for continuous use in hot, humid climates"
+    ]
+  },
+  {
+    name: "CAR WASH",
+    price: 30,
+    img: "images/car.webp",
+    tagline: "Professional clean. Right in your driveway.",
+    desc: "This portable car wash system uses a powerful pressurised water pump to deliver a strong, directed water jet that removes dust, mud, and grime from your vehicle's exterior with ease. No need for expensive car wash trips.",
+    specs: [
+      { label: "Type", value: "Portable Electric Pressure Washer" },
+      { label: "Pressure", value: "High-Pressure Water Jet" },
+      { label: "Power Source", value: "220V Electric / Rechargeable" },
+      { label: "Nozzle", value: "Adjustable Spray Nozzle" }
+    ],
+    highlights: [
+      "High-pressure jet loosens and removes tough mud, dust, and road grime",
+      "Adjustable nozzle switches from jet stream to wide-angle spray",
+      "Compact and portable — store easily in a car boot or garage",
+      "Safe on paint, alloy wheels, glass, and rubber trims",
+      "Saves water compared to traditional bucket washing methods"
+    ]
+  },
+  {
+    name: "WALTON BLENDER",
+    price: 20,
+    img: "images/wal.webp",
+    tagline: "Blend. Crush. Create.",
+    desc: "The Walton Blender is a powerful countertop blending appliance with a high-speed motor capable of crushing ice, blending smoothies, making soups, and preparing fresh juices. Its durable glass jar and stainless steel blades are built for daily use.",
+    specs: [
+      { label: "Power", value: "500–700W Motor" },
+      { label: "Jar Capacity", value: "1.5 Litres" },
+      { label: "Blades", value: "Stainless Steel 4-Blade" },
+      { label: "Speeds", value: "2 Speeds + Pulse" }
+    ],
+    highlights: [
+      "Powerful motor crushes ice cubes and frozen fruit effortlessly",
+      "1.5-litre borosilicate glass jar handles large batches in one go",
+      "4-point stainless steel blade assembly for smooth, lump-free results",
+      "Pulse function gives precise control for chunky salsas and dips",
+      "Suction-cup feet anchor the unit to the counter during heavy blending"
+    ]
+  },
+  {
+    name: "3-IN-1 WIFI CAMERA",
+    price: 35,
+    img: "images/cam.WEBP",
+    tagline: "Watch your home. Anywhere. Anytime.",
+    desc: "The 3-in-1 WiFi Camera is a smart home security camera with live HD streaming, motion detection alerts, and two-way audio — all controlled from your smartphone. Monitor your home, shop, or office in real time from anywhere in the world.",
+    specs: [
+      { label: "Resolution", value: "1080p Full HD" },
+      { label: "Connectivity", value: "2.4 GHz WiFi" },
+      { label: "Night Vision", value: "Infrared Night Vision" },
+      { label: "Storage", value: "Micro SD + Cloud Support" }
+    ],
+    highlights: [
+      "1080p HD video stream with sharp, clear detail day and night",
+      "Infrared night vision sees clearly up to 10 metres in complete darkness",
+      "Instant motion-detection push alerts sent directly to your smartphone",
+      "Two-way audio lets you speak and listen through the camera remotely",
+      "Works with Android and iOS — set up in under 5 minutes via app"
+    ]
+  }
+];
+
+const categoryInfo = {
+  fitness: {
+    title: "💪 Fitness Products",
+    subtitle: "Supplements and gear to power your workouts",
+    data: fitnessProducts
+  },
+  electronics: {
+    title: "📱 Electronics",
+    subtitle: "Latest phones and laptops at great prices",
+    data: electronicsProducts
+  },
+  machines: {
+    title: "🏠 Machines",
+    subtitle: "Home and kitchen appliances for everyday life",
+    data: machineProducts
+  }
+};
+
+let currentCategory = null;
+let lastScroll = 0;
+
+function escapeSingle(s){
+  return s.replace(/\\/g,'\\\\').replace(/'/g,"\\'");
+}
+
+function buildCards(data, container, limit) {
+  let items = limit ? data.slice(0, limit) : data;
+  let html = "";
+  items.forEach((p, i) => {
+    html += `
+    <div class="card reveal" style="animation-delay:${i*0.07}s" onclick="openProduct(${i},'${escapeSingle(JSON.stringify(currentCategory || 'home'))}')">
+      <div class="card-shine"></div>
+      <div class="card-img-wrap">
+        <img src="${p.img}" loading="lazy" onerror="this.src='https://placehold.co/400x220/fff/999?text=${encodeURIComponent(p.name)}'">
+      </div>
+      <div class="card-content">
+        <h3>${p.name}</h3>
+        <p>${p.tagline}</p>
+        <div class="card-footer">
+          <div class="price">$${p.price}</div>
+          <div class="card-cta">Order →</div>
+        </div>
+      </div>
+    </div>`;
+  });
+  container.innerHTML = html;
+  observeReveal();
+}
+
+// Store current page data so openProduct can look up by index
+let currentPageData = [];
+
+function buildCardsFromData(data, container, limit) {
+  currentPageData = data;
+  buildCards(data, container, limit);
+}
+
+function openProduct(index, catJson) {
+  // Determine which dataset to look in
+  let data = currentPageData.length > 0 ? currentPageData : [];
+  const p = data[index];
+  if (!p) return;
+
+  lastScroll = window.scrollY;
+  document.getElementById("homePage").style.display = "none";
+  document.getElementById("categoryPage").style.display = "none";
+  document.getElementById("productPage").style.display = "block";
+
+  document.getElementById("pTitle").innerText = p.name;
+  document.getElementById("pTagline").innerText = p.tagline;
+  document.getElementById("pPrice").innerHTML = "$" + p.price + '<span>USD</span>';
+  document.getElementById("pDesc").innerText = p.desc;
+  document.getElementById("pImg").src = p.img;
+  document.getElementById("pImg").onerror = function(){
+    this.src = 'https://placehold.co/380x380/fff/999?text=' + encodeURIComponent(p.name);
+  };
+
+  // Specs
+  const specsEl = document.getElementById("pSpecs");
+  specsEl.innerHTML = (p.specs || []).map(s =>
+    `<div class="spec-tag"><strong>${s.label}:</strong> ${s.value}</div>`
+  ).join('');
+
+  // Highlights
+  const listEl = document.getElementById("pHighlightList");
+  listEl.innerHTML = (p.highlights || []).map(h =>
+    `<li>${h}</li>`
+  ).join('');
+
+  document.getElementById("orderBtn").href =
+    "https://wa.me/" + phone + "?text=" + encodeURIComponent(
+      "Hello, I want to order " + p.name + " for $" + p.price + " — Maazim Market"
+    );
+
+  window.scrollTo(0, 0);
+}
+
+// Rebuild buildCards to capture index
+function buildCardsForHome(data, container, limit, cat) {
+  currentPageData = data;
+  let items = limit ? data.slice(0, limit) : data;
+  let html = "";
+  items.forEach((p, i) => {
+    html += `
+    <div class="card reveal" style="animation-delay:${i*0.07}s" onclick="currentPageData=${JSON.stringify(data).replace(/</g,'\\u003c')};openProduct(${i})">
+      <div class="card-shine"></div>
+      <div class="card-img-wrap">
+        <img src="${p.img}" loading="lazy" onerror="this.src='https://placehold.co/400x220/fff/999?text=${encodeURIComponent(p.name)}'">
+      </div>
+      <div class="card-content">
+        <h3>${p.name}</h3>
+        <p>${p.tagline}</p>
+        <div class="card-footer">
+          <div class="price">$${p.price}</div>
+          <div class="card-cta">Order →</div>
+        </div>
+      </div>
+    </div>`;
+  });
+  container.innerHTML = html;
+  observeReveal();
+}
+
+// Simpler inline approach — store product key on card
+function buildCardsv2(data, container, limit) {
+  currentPageData = data;
+  let items = limit ? data.slice(0, limit) : data;
+  let html = "";
+  items.forEach((p, i) => {
+    html += `
+    <div class="card reveal" style="animation-delay:${i*0.07}s" onclick="openProductByIndex(${i})">
+      <div class="card-shine"></div>
+      <div class="card-img-wrap">
+        <img src="${p.img}" loading="lazy" onerror="this.src='https://placehold.co/400x220/fff/999?text=${encodeURIComponent(p.name)}'">
+      </div>
+      <div class="card-content">
+        <h3>${p.name}</h3>
+        <p>${p.tagline}</p>
+        <div class="card-footer">
+          <div class="price">$${p.price}</div>
+          <div class="card-cta">Order →</div>
+        </div>
+      </div>
+    </div>`;
+  });
+  container.innerHTML = html;
+  observeReveal();
+}
+
+function openProductByIndex(index) {
+  const p = currentPageData[index];
+  if (!p) return;
+
+  lastScroll = window.scrollY;
+  document.getElementById("homePage").style.display = "none";
+  document.getElementById("categoryPage").style.display = "none";
+  document.getElementById("productPage").style.display = "block";
+
+  document.getElementById("pTitle").innerText = p.name;
+  document.getElementById("pTagline").innerText = p.tagline;
+  document.getElementById("pPrice").innerHTML = "$" + p.price + '<span>USD</span>';
+  document.getElementById("pDesc").innerText = p.desc;
+  document.getElementById("pImg").src = p.img;
+  document.getElementById("pImg").onerror = function(){
+    this.src = 'https://placehold.co/380x380/fff/999?text=' + encodeURIComponent(p.name);
+  };
+
+  document.getElementById("pSpecs").innerHTML = (p.specs || []).map(s =>
+    `<div class="spec-tag"><strong>${s.label}:</strong> ${s.value}</div>`
+  ).join('');
+
+  document.getElementById("pHighlightList").innerHTML = (p.highlights || []).map(h =>
+    `<li>${h}</li>`
+  ).join('');
+
+  document.getElementById("orderBtn").href =
+    "https://wa.me/" + phone + "?text=" + encodeURIComponent(
+      "Hello, I want to order " + p.name + " for $" + p.price + " — Maazim Market"
+    );
+
+  window.scrollTo(0, 0);
+}
+
+// Initial home page render
+buildCardsv2(electronicsProducts, document.getElementById("elec"), 4);
+currentPageData = electronicsProducts; // will be overwritten on nav
+
+// Helper to render home sections without losing currentPageData context
+function renderHomeSection(data, elId, limit) {
+  const container = document.getElementById(elId);
+  let items = limit ? data.slice(0, limit) : data;
+  let html = "";
+  const dataKey = "data_" + elId;
+  window[dataKey] = data;
+  items.forEach((p, i) => {
+    html += `
+    <div class="card reveal" style="animation-delay:${i*0.07}s" onclick="currentPageData=window['${dataKey}'];openProductByIndex(${i})">
+      <div class="card-shine"></div>
+      <div class="card-img-wrap">
+        <img src="${p.img}" loading="lazy" onerror="this.src='https://placehold.co/400x220/fff/999?text=${encodeURIComponent(p.name)}'">
+      </div>
+      <div class="card-content">
+        <h3>${p.name}</h3>
+        <p>${p.tagline}</p>
+        <div class="card-footer">
+          <div class="price">$${p.price}</div>
+          <div class="card-cta">Order →</div>
+        </div>
+      </div>
+    </div>`;
+  });
+  container.innerHTML = html;
+  observeReveal();
+}
+
+renderHomeSection(electronicsProducts, "elec", 4);
+renderHomeSection(fitnessProducts, "fit", 4);
+renderHomeSection(machineProducts, "mach", 4);
+
+function setActiveNav(id){
+  document.querySelectorAll("nav a").forEach(a => a.classList.remove("active"));
+  if(id) document.getElementById(id).classList.add("active");
+}
+
+function showHome(){
+  document.getElementById("homePage").style.display = "block";
+  document.getElementById("categoryPage").style.display = "none";
+  document.getElementById("productPage").style.display = "none";
+  currentCategory = null;
+  setActiveNav("nav-home");
+  window.scrollTo(0, 0);
+}
+
+function showCategory(cat){
+  currentCategory = cat;
+  const info = categoryInfo[cat];
+  document.getElementById("categoryTitle").innerHTML = info.title;
+  document.getElementById("categorySubtitle").innerText = info.subtitle;
+  currentPageData = info.data;
+  buildCardsv2(info.data, document.getElementById("categoryGrid"));
+  document.getElementById("homePage").style.display = "none";
+  document.getElementById("categoryPage").style.display = "block";
+  document.getElementById("productPage").style.display = "none";
+  setActiveNav("nav-" + cat);
+  window.scrollTo(0, 0);
+}
+
+function goBack(){
+  document.getElementById("productPage").style.display = "none";
+  if(currentCategory){
+    showCategory(currentCategory);
+  } else {
+    showHome();
+    setTimeout(() => window.scrollTo(0, lastScroll), 50);
+  }
+}
+
+function observeReveal(){
+  const els = document.querySelectorAll(".reveal:not(.visible)");
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting){ e.target.classList.add("visible"); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.08 });
+  els.forEach(el => obs.observe(el));
+}
+observeReveal();
+
+window.addEventListener('scroll', () => {
+  document.getElementById('mainHeader').classList.toggle('scrolled', window.scrollY > 60);
+}, { passive: true });
+</script>
+
+</body>
+</html>
